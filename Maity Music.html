@@ -12,6 +12,8 @@
     <link rel="apple-touch-icon" href="images/M-icon-512.png">
     <link rel="icon" type="image/png" href="images/M-icon-512.png">
     <script src="java script/Maity_Music.js" defer></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <!-- THEME: page load hotei saved theme apply hobe (flash hobe na). Default = DARK -->
     <script>
@@ -33,14 +35,14 @@
 		<a href="#head">🏠 Home</a>
 		<a href="#search" class="search">🔍 Search</a>
 		<a href="#library" class="library">📚 Your Library</a>
-		<a href=""  id="dn"><i class="fa-solid fa-user-tie"></i> All Artists </a>
+		<a href="#All Artists"  id="dn"><i class="fa-solid fa-user-tie"></i> All Artists </a>
 
 	</nav>
 	<div class="play-list">
 		<h3>YOUR PLAYLIST</h3>
 		<a href="#love">❤️ My Favourite</a>
 		<a href="#"  class=""><i class="fa-solid fa-user-tie"></i> All Artists</a>
-		<a href=""><span class="b">🎧 </span>Chill Music</a>
+		<a href="#"><span class="b">🎧 </span>Chill Music</a>
 	</div>
 </aside>
 
@@ -95,14 +97,14 @@
             </div>
         </header>
 
-        <section class="cr">
+        <section class="cr" data-aos="fade-right">
             <div class="wb">WELCOME BACK</div>
             <div class="gd" id="name">User Name 👋</div>
             <p class="pp"> Listen to your favorite music anytime.</p>
         </section>
 
         <!-- -----------FAVOURITE MOODS------- -->
-        <div class="rp">
+        <div class="rp" data-aos="fade-left">
             <div class="hx">Favourite Moods</div>
             <div class="cards">
                 <div class="card">
@@ -177,7 +179,8 @@
         </div>
 
         <!-- ///////////////////// -->
-        <div class="a">
+        <div class="a" data-aos="fade-up"
+     data-aos-duration="3000">
             <div class="populer"><b>Recently Played</b></div>
             <div class="c">
                 <section class="ps">
@@ -572,4 +575,7 @@
     <div class="toast" id="toast"></div>
 </footer>
 </body>
+<script>
+  AOS.init();
+</script>
 </html>

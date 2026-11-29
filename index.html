@@ -35,6 +35,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://debajyoymaity020-tech.github.io/Maity-Music-New/#website","name":"Maity Music","alternateName":["Maity Music Player","Maity Music Free Music Website"],"url":"https://debajyoymaity020-tech.github.io/Maity-Music-New/","inLanguage":"en","description":"Free online music player to listen to songs online.","author":{"@id":"https://debajyoymaity020-tech.github.io/Maity-Music-New/#author"}},{"@type":"WebApplication","name":"Maity Music","url":"https://debajyoymaity020-tech.github.io/Maity-Music-New/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","image":"https://debajyoymaity020-tech.github.io/Maity-Music-New/images/M-icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://debajyoymaity020-tech.github.io/Maity-Music-New/#author"}},{"@type":"Person","@id":"https://debajyoymaity020-tech.github.io/Maity-Music-New/#author","name":"Debajyoti Maity"}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <style>
 body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;overflow:visible;overflow-x:hidden}
 .eye-btn{background:none;border:none;color:#d7d7d7;cursor:pointer;font-size:18px;padding:0;flex-shrink:0}
@@ -108,7 +110,9 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 </div>
 <main class="book">
 <input type="checkbox" id="flip" class="flip-toggle" aria-label="Switch between log in and sign up">
-<div class="box1">
+<div class="box1" data-aos="fade-right"
+     data-aos-offset="300"
+     data-aos-easing="ease-in-sine">
 <div class="logo"><b class="white">Maity</b> <sub class="s">♫</sub> <b>Music</b></div>
 <div class="wb">WELCOME BACK</div>
 <div class="gd"><span class="green">Glad </span> <span class="green">To</span> <span class="green">See</span> <span class="green">You</span></div>
@@ -127,7 +131,10 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 <div class="music-star star2">☆ </div>
 <div class="music-star star3">☆ </div>
 <p id="message"></p></div>
-<div class="right">
+<div class="right" data-aos="fade-left"
+     data-aos-anchor="#example-anchor"
+     data-aos-offset="500"
+     data-aos-duration="500">
 <div class="under">
 <div class="top-bar back-bar"><label for="flip" class="tm back-link">← BACK TO LOGIN</label></div>
 <div class="lpb">
@@ -238,4 +245,7 @@ flip.addEventListener('change',function(){if(!flip.checked){msg.textContent='';m
 const loginBtn=document.getElementById('login-btn');
 loginBtn.addEventListener('click',function(e){e.preventDefault();loginMsg.textContent='';const rawId=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!rawId||!password){showLoginMsg('Please enter Gmail/phone & password 😊','error');return}const idInfo=parseId(rawId);if(!idInfo){showLoginMsg('Please enter a valid Gmail or phone number 📱','error');return}const users=getUsers(),user=users[idInfo.key];if(!user){showLoginMsg('Oops! Not registered yet 🎧 Sign Up first!','error');return}if(typeof user==='string'){showLoginMsg('Welcome back 💚 Please Sign Up once again.','error');return}if(user.password!==password){showLoginMsg('Oops! Wrong password 🔒 Try again.','error');return}let name=(user.name||'').trim().split(' ')[0];if(!name)name=idInfo.type==='email'?idInfo.key.split('@')[0]:'Friend';localStorage.setItem('maityCurrentUser',name);showLoginMsg('Welcome back, '+name+'! 🎶','success');setTimeout(function(){showLoader('Logging you in')},500);setTimeout(function(){window.location.href='Maity Music.html'},1900)});
 ['email','password'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click()});document.getElementById(id).addEventListener('input',function(){loginMsg.textContent=''})});
+</script>
+<script>
+  AOS.init();
 </script></body></html>
