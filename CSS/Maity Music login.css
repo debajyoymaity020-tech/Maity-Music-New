@@ -128,3 +128,10 @@ main.book{flex-direction:column}
 .leaf,.under{transition:none!important}
 .login-msg,.su-msg{animation:none!important}
 }
+.headphone{
+    animation: headphone 1.0s ease-in infinite;
+}
+@keyframes headphone{
+    /* from{transform: rotate(360deg);} */
+    to{transform: rotate(360deg);}
+}
