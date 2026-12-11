@@ -21,8 +21,9 @@
             border-radius: 24px;
             background: var(--bg, #17152b);
             color: var(--text, #fff);
-            box-shadow: 8px 8px 18px var(--sh-dark, #0c0b18),
-                        -8px -8px 18px var(--sh-light, #292642);
+            box-shadow:
+                8px 8px 18px var(--sh-dark, #0c0b18),
+                -8px -8px 18px var(--sh-light, #292642);
         }
 
         .feedback-top {
@@ -71,8 +72,9 @@
             border-radius: 13px;
             color: var(--text, #fff);
             background: var(--bg, #17152b);
-            box-shadow: inset 5px 5px 10px var(--sh-dark, #0c0b18),
-                        inset -5px -5px 10px var(--sh-light, #292642);
+            box-shadow:
+                inset 5px 5px 10px var(--sh-dark, #0c0b18),
+                inset -5px -5px 10px var(--sh-light, #292642);
             font: inherit;
         }
 
@@ -157,7 +159,8 @@
             border-radius: 14px;
             padding: 14px 20px;
             color: white;
-            background: var(--grad, linear-gradient(135deg, #7b5cff, #287bff));
+            background: var(--grad,
+                linear-gradient(135deg, #7b5cff, #287bff));
             font: inherit;
             font-weight: 700;
             cursor: pointer;
@@ -175,7 +178,7 @@
             transform: none;
         }
 
-        /* GREEN TICK POPUP */
+        /* SUCCESS POPUP */
 
         .success-overlay {
             position: fixed;
@@ -200,8 +203,9 @@
             border-radius: 24px;
             background: var(--bg, #17152b);
             color: var(--text, #fff);
-            box-shadow: 8px 8px 18px var(--sh-dark, #0c0b18),
-                        -8px -8px 18px var(--sh-light, #292642);
+            box-shadow:
+                8px 8px 18px var(--sh-dark, #0c0b18),
+                -8px -8px 18px var(--sh-light, #292642);
             animation: boxPop .4s cubic-bezier(.2, 1.4, .4, 1);
         }
 
@@ -250,10 +254,6 @@
             animation: drawCheck .4s .55s ease forwards;
         }
 
-        .success-overlay.show .tick-svg {
-            animation: tickGlow .6s .9s ease;
-        }
-
         @keyframes drawCircle {
             to { stroke-dashoffset: 0; }
         }
@@ -275,18 +275,6 @@
             to {
                 transform: scale(1);
                 opacity: 1;
-            }
-        }
-
-        @keyframes tickGlow {
-            0% {
-                filter: drop-shadow(0 0 0 rgba(34, 197, 94, 0));
-            }
-            50% {
-                filter: drop-shadow(0 0 14px rgba(34, 197, 94, .8));
-            }
-            100% {
-                filter: drop-shadow(0 0 0 rgba(34, 197, 94, 0));
             }
         }
 
@@ -322,32 +310,43 @@
 
             <div class="feedback-field">
                 <label for="userName">Your Name</label>
-                <input type="text" id="userName"
+                <input
+                    type="text"
+                    id="userName"
                     placeholder="Enter your name"
-                    maxlength="100" required>
+                    maxlength="100"
+                    required>
             </div>
 
             <div class="feedback-field">
                 <label for="userEmail">Your Email</label>
-                <input type="email" id="userEmail"
+                <input
+                    type="email"
+                    id="userEmail"
                     placeholder="Enter your email address"
-                    maxlength="254" required>
+                    maxlength="254"
+                    required>
             </div>
 
             <div class="feedback-field">
                 <label for="songName">
                     Which Song You Want to Add?
                 </label>
-                <input type="text" id="songName"
+                <input
+                    type="text"
+                    id="songName"
                     placeholder="Enter song name"
-                    maxlength="200" required>
+                    maxlength="200"
+                    required>
             </div>
 
             <div class="feedback-field">
                 <label for="singerName">
                     Singer Name (Optional)
                 </label>
-                <input type="text" id="singerName"
+                <input
+                    type="text"
+                    id="singerName"
                     placeholder="Enter singer name"
                     maxlength="100">
             </div>
@@ -356,9 +355,11 @@
                 <label for="aboutMusic">
                     Write About Maity Music
                 </label>
-                <textarea id="aboutMusic"
+                <textarea
+                    id="aboutMusic"
                     placeholder="Write your feedback here..."
-                    maxlength="2000" required></textarea>
+                    maxlength="2000"
+                    required></textarea>
             </div>
 
             <div class="feedback-field">
@@ -367,30 +368,40 @@
 
                 <div class="star-row">
 
-                    <div class="stars" id="stars">
+                    <div class="stars">
 
-                        <button type="button" class="star-btn"
-                            data-value="1" aria-label="1 star">
+                        <button type="button"
+                            class="star-btn"
+                            data-value="1"
+                            aria-label="1 star">
                             <i class="fa-solid fa-star"></i>
                         </button>
 
-                        <button type="button" class="star-btn"
-                            data-value="2" aria-label="2 stars">
+                        <button type="button"
+                            class="star-btn"
+                            data-value="2"
+                            aria-label="2 stars">
                             <i class="fa-solid fa-star"></i>
                         </button>
 
-                        <button type="button" class="star-btn"
-                            data-value="3" aria-label="3 stars">
+                        <button type="button"
+                            class="star-btn"
+                            data-value="3"
+                            aria-label="3 stars">
                             <i class="fa-solid fa-star"></i>
                         </button>
 
-                        <button type="button" class="star-btn"
-                            data-value="4" aria-label="4 stars">
+                        <button type="button"
+                            class="star-btn"
+                            data-value="4"
+                            aria-label="4 stars">
                             <i class="fa-solid fa-star"></i>
                         </button>
 
-                        <button type="button" class="star-btn"
-                            data-value="5" aria-label="5 stars">
+                        <button type="button"
+                            class="star-btn"
+                            data-value="5"
+                            aria-label="5 stars">
                             <i class="fa-solid fa-star"></i>
                         </button>
 
@@ -406,9 +417,14 @@
 
             </div>
 
-            <button class="feedback-submit" id="submitBtn" type="submit">
+            <button
+                class="feedback-submit"
+                id="submitBtn"
+                type="submit">
+
                 <i class="fa-solid fa-paper-plane"></i>
                 Submit Feedback
+
             </button>
 
         </form>
@@ -424,11 +440,15 @@
 
             <svg class="tick-svg" viewBox="0 0 64 64">
 
-                <circle class="tick-circle"
-                    cx="32" cy="32" r="28">
+                <circle
+                    class="tick-circle"
+                    cx="32"
+                    cy="32"
+                    r="28">
                 </circle>
 
-                <path class="tick-check"
+                <path
+                    class="tick-check"
                     d="M19 33 L28 42 L45 24">
                 </path>
 
@@ -436,71 +456,23 @@
 
             <h2>Thank You!</h2>
 
-            <p>Your feedback has been submitted successfully.</p>
+            <p id="successMessage">
+                Your feedback has been sent successfully.
+            </p>
 
         </div>
 
     </div>
 
 
-    <!-- EMAILJS LIBRARY -->
+    <!-- ERROR MESSAGE -->
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-
-    <!-- FIREBASE + EMAILJS -->
-
-    <script type="module">
+    <script>
 
         // =================================
-        // 1. FIREBASE IMPORTS
-        // =================================
-
-        import { initializeApp }
-            from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-
-        import {
-            getFirestore,
-            collection,
-            addDoc,
-            serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-
-        // =================================
-        // 2. FIREBASE CONFIGURATION
-        // =================================
-
-        const firebaseConfig = {
-
-            apiKey: "AIzaSyAcsRpYrVgdapIXgbf_7LfMve5fXLacUAk",
-
-            authDomain: "maity-music.firebaseapp.com",
-
-            projectId: "maity-music",
-
-            storageBucket: "maity-music.firebasestorage.app",
-
-            messagingSenderId: "175777502468",
-
-            appId: "1:175777502468:web:5abc7dbe726ec8773c6c51",
-
-            measurementId: "G-5KNF9SF63H"
-
-        };
-
-
-        // =================================
-        // 3. INITIALIZE FIREBASE
-        // =================================
-
-        const app = initializeApp(firebaseConfig);
-
-        const db = getFirestore(app);
-
-
-        // =================================
-        // 4. EMAILJS CONFIGURATION
+        // 1. EMAILJS CONFIGURATION
         // =================================
 
         const EMAILJS_SERVICE_ID = "service_2tpy7wg";
@@ -516,7 +488,7 @@
 
 
         // =================================
-        // 5. SELECT ELEMENTS
+        // 2. SELECT ELEMENTS
         // =================================
 
         const form = document.getElementById("feedbackForm");
@@ -531,23 +503,19 @@
 
         const submitBtn = document.getElementById("submitBtn");
 
+        const successMessage = document.getElementById("successMessage");
+
 
         // =================================
-        // 6. STAR RATING LABELS
+        // 3. STAR RATING LABELS
         // =================================
 
         const labels = {
-
             1: "Needs Work",
-
             2: "Okay",
-
             3: "Good",
-
             4: "Great",
-
             5: "Excellent"
-
         };
 
 
@@ -559,16 +527,16 @@
 
 
         // =================================
-        // 7. PAINT STARS
+        // 4. PAINT STARS
         // =================================
 
-        function paintStars(n) {
+        function paintStars(number) {
 
             starBtns.forEach(function (btn) {
 
                 btn.classList.toggle(
                     "active",
-                    Number(btn.dataset.value) <= n
+                    Number(btn.dataset.value) <= number
                 );
 
             });
@@ -577,7 +545,7 @@
 
 
         // =================================
-        // 8. STAR CLICK EVENT
+        // 5. STAR CLICK EVENT
         // =================================
 
         starBtns.forEach(function (btn) {
@@ -608,7 +576,7 @@
 
 
         // =================================
-        // 9. RESET STARS
+        // 6. RESET STARS
         // =================================
 
         function resetStars() {
@@ -627,7 +595,7 @@
 
 
         // =================================
-        // 10. RESET FORM
+        // 7. RESET FORM
         // =================================
 
         function resetForm() {
@@ -651,12 +619,12 @@
 
 
         // =================================
-        // 11. SUCCESS POPUP
+        // 8. SHOW SUCCESS
         // =================================
 
         function showSuccess(message) {
 
-            overlay.querySelector(".success-box p").textContent = message;
+            successMessage.textContent = message;
 
             overlay.classList.add("show");
 
@@ -670,7 +638,7 @@
 
 
         // =================================
-        // 12. SUBMIT FEEDBACK
+        // 9. SUBMIT FEEDBACK
         // =================================
 
         form.addEventListener("submit", async function (event) {
@@ -735,7 +703,7 @@
             submitBtn.disabled = true;
 
             submitBtn.innerHTML =
-                '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+                '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
 
 
             // EMAIL PARAMETERS
@@ -746,15 +714,15 @@
 
                 email: data.email,
 
-                rating: data.rating,
-
-                ratingText: data.ratingText,
-
                 song: data.song,
 
                 singer: data.singer || "Not provided",
 
                 message: data.message,
+
+                rating: data.rating,
+
+                ratingText: data.ratingText,
 
                 time: new Date().toLocaleString()
 
@@ -762,138 +730,50 @@
 
 
             // =================================
-            // 13. FIREBASE + EMAILJS
+            // 10. SEND EMAIL USING EMAILJS
             // =================================
 
-            const results = await Promise.allSettled([
+            try {
 
-                // Save in Firebase
-
-                addDoc(collection(db, "feedbacks"), {
-
-                    name: data.name,
-
-                    email: data.email,
-
-                    song: data.song,
-
-                    singer: data.singer,
-
-                    message: data.message,
-
-                    rating: data.rating,
-
-                    ratingText: data.ratingText,
-
-                    createdAt: serverTimestamp()
-
-                }),
-
-
-                // Send Email
-
-                emailjs.send(
-
+                await emailjs.send(
                     EMAILJS_SERVICE_ID,
-
                     EMAILJS_TEMPLATE_ID,
-
                     emailParams
-
-                )
-
-            ]);
-
-
-            // Check Results
-
-            const firebaseSuccess = results[0].status === "fulfilled";
-
-            const emailSuccess = results[1].status === "fulfilled";
-
-
-            if (firebaseSuccess) {
-
-                console.log(
-                    "Firebase Saved:",
-                    results[0].value.id
                 );
 
-            } else {
-
-                console.error(
-                    "Firebase Error:",
-                    results[0].reason
-                );
-
-            }
-
-
-            if (emailSuccess) {
-
-                console.log("Email sent successfully!");
-
-            } else {
-
-                console.error(
-                    "EmailJS Error:",
-                    results[1].reason
-                );
-
-            }
-
-
-            // =================================
-            // 14. FINAL RESULT
-            // =================================
-
-            if (firebaseSuccess && emailSuccess) {
+                console.log("Feedback email sent successfully!");
 
                 showSuccess(
-                    "Feedback saved and email sent successfully!"
+                    "Your feedback has been sent successfully!"
                 );
 
             }
 
-            else if (firebaseSuccess && !emailSuccess) {
+            catch (error) {
 
-                showSuccess(
-                    "Feedback saved successfully! Email notification could not be sent."
-                );
+                console.error("EmailJS Error:", error);
 
                 alert(
-                    "Your feedback is safely saved in Firebase, but the email could not be sent. Please check EmailJS settings."
+                    "Sorry! Your feedback could not be sent. Please try again."
                 );
 
             }
 
-            else if (!firebaseSuccess && emailSuccess) {
+            finally {
 
-                alert(
-                    "Email sent, but Firebase could not save your feedback. Please try again later."
-                );
+                // Enable button only if sending failed.
+                // On success, resetForm enables it after popup.
 
-                isSubmitting = false;
+                if (!overlay.classList.contains("show")) {
 
-                submitBtn.disabled = false;
+                    isSubmitting = false;
 
-                submitBtn.innerHTML =
-                    '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+                    submitBtn.disabled = false;
 
-            }
+                    submitBtn.innerHTML =
+                        '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
 
-            else {
-
-                alert(
-                    "Submission failed! Neither Firebase nor EmailJS could process your feedback. Please try again."
-                );
-
-                isSubmitting = false;
-
-                submitBtn.disabled = false;
-
-                submitBtn.innerHTML =
-                    '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+                }
 
             }
 
@@ -901,19 +781,17 @@
 
 
         // =================================
-        // 15. CLOSE POPUP
+        // 11. CLOSE POPUP
         // =================================
 
         overlay.addEventListener("click", function () {
 
-            if (!isSubmitting) return;
+            if (!overlay.classList.contains("show")) return;
 
             resetForm();
 
         });
 
-
-        // Prevent inner popup click
 
         document.querySelector(".success-box").addEventListener(
             "click",
