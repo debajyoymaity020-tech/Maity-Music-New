@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Send Feedback | Maity Music</title>
 
     <link rel="stylesheet" href="CSS/Maity Music.css">
@@ -84,7 +86,8 @@
             resize: vertical;
         }
 
-        /* ---------- STAR RATING ---------- */
+        /* STAR RATING */
+
         .star-row {
             display: flex;
             align-items: center;
@@ -104,7 +107,7 @@
             font-size: 30px;
             line-height: 1;
             cursor: pointer;
-            color: #6b6b7b;              /* grey */
+            color: #6b6b7b;
             transition: color .2s, transform .15s;
         }
 
@@ -113,7 +116,7 @@
         }
 
         .star-btn.active {
-            color: #ffc107;              /* yellow */
+            color: #ffc107;
         }
 
         .star-btn.pop {
@@ -121,8 +124,8 @@
         }
 
         @keyframes starPop {
-            0%   { transform: scale(1); }
-            50%  { transform: scale(1.35); }
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
             100% { transform: scale(1); }
         }
 
@@ -147,6 +150,8 @@
             display: block;
         }
 
+        /* SUBMIT BUTTON */
+
         .feedback-submit {
             border: 0;
             border-radius: 14px;
@@ -170,7 +175,8 @@
             transform: none;
         }
 
-        /* ---------- GREEN TICK POPUP ---------- */
+        /* GREEN TICK POPUP */
+
         .success-overlay {
             position: fixed;
             inset: 0;
@@ -245,17 +251,43 @@
         }
 
         .success-overlay.show .tick-svg {
-            animation: tickGlow .6s 0.9s ease;
+            animation: tickGlow .6s .9s ease;
         }
 
-        @keyframes drawCircle { to { stroke-dashoffset: 0; } }
-        @keyframes drawCheck  { to { stroke-dashoffset: 0; } }
-        @keyframes fadeIn     { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes boxPop     { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes drawCircle {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawCheck {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes boxPop {
+            from {
+                transform: scale(.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
         @keyframes tickGlow {
-            0%   { filter: drop-shadow(0 0 0 rgba(34, 197, 94, 0)); }
-            50%  { filter: drop-shadow(0 0 14px rgba(34, 197, 94, .8)); }
-            100% { filter: drop-shadow(0 0 0 rgba(34, 197, 94, 0)); }
+            0% {
+                filter: drop-shadow(0 0 0 rgba(34, 197, 94, 0));
+            }
+            50% {
+                filter: drop-shadow(0 0 14px rgba(34, 197, 94, .8));
+            }
+            100% {
+                filter: drop-shadow(0 0 0 rgba(34, 197, 94, 0));
+            }
         }
 
         @media (max-width: 520px) {
@@ -291,13 +323,15 @@
             <div class="feedback-field">
                 <label for="userName">Your Name</label>
                 <input type="text" id="userName"
-                    placeholder="Enter your name" required>
+                    placeholder="Enter your name"
+                    maxlength="100" required>
             </div>
 
             <div class="feedback-field">
                 <label for="userEmail">Your Email</label>
                 <input type="email" id="userEmail"
-                    placeholder="Enter your email address" required>
+                    placeholder="Enter your email address"
+                    maxlength="254" required>
             </div>
 
             <div class="feedback-field">
@@ -305,7 +339,8 @@
                     Which Song You Want to Add?
                 </label>
                 <input type="text" id="songName"
-                    placeholder="Enter song name" required>
+                    placeholder="Enter song name"
+                    maxlength="200" required>
             </div>
 
             <div class="feedback-field">
@@ -313,7 +348,8 @@
                     Singer Name (Optional)
                 </label>
                 <input type="text" id="singerName"
-                    placeholder="Enter singer name">
+                    placeholder="Enter singer name"
+                    maxlength="100">
             </div>
 
             <div class="feedback-field">
@@ -322,24 +358,52 @@
                 </label>
                 <textarea id="aboutMusic"
                     placeholder="Write your feedback here..."
-                    required></textarea>
+                    maxlength="2000" required></textarea>
             </div>
 
             <div class="feedback-field">
+
                 <label>Rate Your Experience</label>
 
                 <div class="star-row">
+
                     <div class="stars" id="stars">
-                        <button type="button" class="star-btn" data-value="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-value="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-value="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-value="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" class="star-btn" data-value="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+
+                        <button type="button" class="star-btn"
+                            data-value="1" aria-label="1 star">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+
+                        <button type="button" class="star-btn"
+                            data-value="2" aria-label="2 stars">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+
+                        <button type="button" class="star-btn"
+                            data-value="3" aria-label="3 stars">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+
+                        <button type="button" class="star-btn"
+                            data-value="4" aria-label="4 stars">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+
+                        <button type="button" class="star-btn"
+                            data-value="5" aria-label="5 stars">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+
                     </div>
+
                     <span class="star-label" id="starLabel"></span>
+
                 </div>
 
-                <div class="rating-error" id="ratingError">Please select a star rating.</div>
+                <div class="rating-error" id="ratingError">
+                    Please select a star rating.
+                </div>
+
             </div>
 
             <button class="feedback-submit" id="submitBtn" type="submit">
@@ -351,131 +415,518 @@
 
     </main>
 
-    <!-- GREEN TICK POPUP -->
+
+    <!-- SUCCESS POPUP -->
+
     <div class="success-overlay" id="successOverlay">
+
         <div class="success-box">
+
             <svg class="tick-svg" viewBox="0 0 64 64">
-                <circle class="tick-circle" cx="32" cy="32" r="28"></circle>
-                <path class="tick-check" d="M19 33 L28 42 L45 24"></path>
+
+                <circle class="tick-circle"
+                    cx="32" cy="32" r="28">
+                </circle>
+
+                <path class="tick-check"
+                    d="M19 33 L28 42 L45 24">
+                </path>
+
             </svg>
+
             <h2>Thank You!</h2>
-            <p>Your feedback has been submitted.</p>
+
+            <p>Your feedback has been submitted successfully.</p>
+
         </div>
+
     </div>
+
+
+    <!-- EMAILJS LIBRARY -->
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-    <script>
-        const EMAILJS_SERVICE_ID  = "service_2tpy7wg";
-        const EMAILJS_TEMPLATE_ID = "template_9gs9kxg";
-        const EMAILJS_PUBLIC_KEY  = "UtIGTCuB9MVZ6pPbk";
 
-        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    <!-- FIREBASE + EMAILJS -->
+
+    <script type="module">
+
+        // =================================
+        // 1. FIREBASE IMPORTS
+        // =================================
+
+        import { initializeApp }
+            from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+
+        // =================================
+        // 2. FIREBASE CONFIGURATION
+        // =================================
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyAcsRpYrVgdapIXgbf_7LfMve5fXLacUAk",
+
+            authDomain: "maity-music.firebaseapp.com",
+
+            projectId: "maity-music",
+
+            storageBucket: "maity-music.firebasestorage.app",
+
+            messagingSenderId: "175777502468",
+
+            appId: "1:175777502468:web:5abc7dbe726ec8773c6c51",
+
+            measurementId: "G-5KNF9SF63H"
+
+        };
+
+
+        // =================================
+        // 3. INITIALIZE FIREBASE
+        // =================================
+
+        const app = initializeApp(firebaseConfig);
+
+        const db = getFirestore(app);
+
+
+        // =================================
+        // 4. EMAILJS CONFIGURATION
+        // =================================
+
+        const EMAILJS_SERVICE_ID = "service_2tpy7wg";
+
+        const EMAILJS_TEMPLATE_ID = "template_9gs9kxg";
+
+        const EMAILJS_PUBLIC_KEY = "UtIGTCuB9MVZ6pPbk";
+
+
+        emailjs.init({
+            publicKey: EMAILJS_PUBLIC_KEY
+        });
+
+
+        // =================================
+        // 5. SELECT ELEMENTS
+        // =================================
 
         const form = document.getElementById("feedbackForm");
+
         const starBtns = document.querySelectorAll(".star-btn");
+
         const starLabel = document.getElementById("starLabel");
+
         const ratingError = document.getElementById("ratingError");
+
         const overlay = document.getElementById("successOverlay");
+
         const submitBtn = document.getElementById("submitBtn");
 
+
+        // =================================
+        // 6. STAR RATING LABELS
+        // =================================
+
         const labels = {
+
             1: "Needs Work",
+
             2: "Okay",
+
             3: "Good",
+
             4: "Great",
+
             5: "Excellent"
+
         };
+
 
         let rating = 0;
 
+        let isSubmitting = false;
+
+        let successTimer = null;
+
+
+        // =================================
+        // 7. PAINT STARS
+        // =================================
+
         function paintStars(n) {
+
             starBtns.forEach(function (btn) {
-                btn.classList.toggle("active", Number(btn.dataset.value) <= n);
+
+                btn.classList.toggle(
+                    "active",
+                    Number(btn.dataset.value) <= n
+                );
+
             });
+
         }
 
+
+        // =================================
+        // 8. STAR CLICK EVENT
+        // =================================
+
         starBtns.forEach(function (btn) {
+
             btn.addEventListener("click", function () {
+
+                if (isSubmitting) return;
+
                 rating = Number(btn.dataset.value);
+
                 paintStars(rating);
 
                 starLabel.textContent = labels[rating];
+
                 starLabel.classList.add("show");
+
                 ratingError.classList.remove("show");
 
                 btn.classList.remove("pop");
+
                 void btn.offsetWidth;
+
                 btn.classList.add("pop");
+
             });
+
         });
 
+
+        // =================================
+        // 9. RESET STARS
+        // =================================
+
         function resetStars() {
+
             rating = 0;
+
             paintStars(0);
+
             starLabel.textContent = "";
+
             starLabel.classList.remove("show");
+
+            ratingError.classList.remove("show");
+
         }
 
+
+        // =================================
+        // 10. RESET FORM
+        // =================================
+
+        function resetForm() {
+
+            clearTimeout(successTimer);
+
+            overlay.classList.remove("show");
+
+            form.reset();
+
+            resetStars();
+
+            isSubmitting = false;
+
+            submitBtn.disabled = false;
+
+            submitBtn.innerHTML =
+                '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+
+        }
+
+
+        // =================================
+        // 11. SUCCESS POPUP
+        // =================================
+
+        function showSuccess(message) {
+
+            overlay.querySelector(".success-box p").textContent = message;
+
+            overlay.classList.add("show");
+
+            successTimer = setTimeout(function () {
+
+                resetForm();
+
+            }, 3000);
+
+        }
+
+
+        // =================================
+        // 12. SUBMIT FEEDBACK
+        // =================================
+
         form.addEventListener("submit", async function (event) {
+
             event.preventDefault();
 
+            if (isSubmitting) return;
+
+
+            // Check Star Rating
+
             if (rating === 0) {
+
                 ratingError.classList.add("show");
+
                 return;
+
             }
 
+
+            // Collect Form Data
+
             const data = {
+
                 name: document.getElementById("userName").value.trim(),
+
                 email: document.getElementById("userEmail").value.trim(),
+
                 song: document.getElementById("songName").value.trim(),
+
                 singer: document.getElementById("singerName").value.trim(),
+
                 message: document.getElementById("aboutMusic").value.trim(),
+
                 rating: rating,
+
                 ratingText: labels[rating]
+
             };
+
+
+            // Extra Validation
+
+            if (
+                !data.name ||
+                !data.email ||
+                !data.song ||
+                !data.message
+            ) {
+
+                alert("Please fill in all required fields.");
+
+                return;
+
+            }
+
+
+            // Lock Submit Button
+
+            isSubmitting = true;
 
             submitBtn.disabled = true;
 
-            try {
-                // TODO: Firebase Firestore save (config pele add korbo)
-                // await saveToFirestore(data);
+            submitBtn.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
 
-                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+
+            // EMAIL PARAMETERS
+
+            const emailParams = {
+
+                name: data.name,
+
+                email: data.email,
+
+                rating: data.rating,
+
+                ratingText: data.ratingText,
+
+                song: data.song,
+
+                singer: data.singer || "Not provided",
+
+                message: data.message,
+
+                time: new Date().toLocaleString()
+
+            };
+
+
+            // =================================
+            // 13. FIREBASE + EMAILJS
+            // =================================
+
+            const results = await Promise.allSettled([
+
+                // Save in Firebase
+
+                addDoc(collection(db, "feedbacks"), {
+
                     name: data.name,
+
                     email: data.email,
-                    rating: data.rating,
-                    ratingText: data.ratingText,
+
                     song: data.song,
-                    singer: data.singer || "Not provided",
+
+                    singer: data.singer,
+
                     message: data.message,
-                    time: new Date().toLocaleString()
-                });
-            } catch (err) {
-                console.error(err);
-                alert("Something went wrong. Please try again.");
-                submitBtn.disabled = false;
-                return;
+
+                    rating: data.rating,
+
+                    ratingText: data.ratingText,
+
+                    createdAt: serverTimestamp()
+
+                }),
+
+
+                // Send Email
+
+                emailjs.send(
+
+                    EMAILJS_SERVICE_ID,
+
+                    EMAILJS_TEMPLATE_ID,
+
+                    emailParams
+
+                )
+
+            ]);
+
+
+            // Check Results
+
+            const firebaseSuccess = results[0].status === "fulfilled";
+
+            const emailSuccess = results[1].status === "fulfilled";
+
+
+            if (firebaseSuccess) {
+
+                console.log(
+                    "Firebase Saved:",
+                    results[0].value.id
+                );
+
+            } else {
+
+                console.error(
+                    "Firebase Error:",
+                    results[0].reason
+                );
+
             }
 
-            // Green tick animation
-            overlay.classList.add("show");
 
-            setTimeout(function () {
-                overlay.classList.remove("show");
-                form.reset();
-                resetStars();
+            if (emailSuccess) {
+
+                console.log("Email sent successfully!");
+
+            } else {
+
+                console.error(
+                    "EmailJS Error:",
+                    results[1].reason
+                );
+
+            }
+
+
+            // =================================
+            // 14. FINAL RESULT
+            // =================================
+
+            if (firebaseSuccess && emailSuccess) {
+
+                showSuccess(
+                    "Feedback saved and email sent successfully!"
+                );
+
+            }
+
+            else if (firebaseSuccess && !emailSuccess) {
+
+                showSuccess(
+                    "Feedback saved successfully! Email notification could not be sent."
+                );
+
+                alert(
+                    "Your feedback is safely saved in Firebase, but the email could not be sent. Please check EmailJS settings."
+                );
+
+            }
+
+            else if (!firebaseSuccess && emailSuccess) {
+
+                alert(
+                    "Email sent, but Firebase could not save your feedback. Please try again later."
+                );
+
+                isSubmitting = false;
+
                 submitBtn.disabled = false;
-            }, 2600);
+
+                submitBtn.innerHTML =
+                    '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+
+            }
+
+            else {
+
+                alert(
+                    "Submission failed! Neither Firebase nor EmailJS could process your feedback. Please try again."
+                );
+
+                isSubmitting = false;
+
+                submitBtn.disabled = false;
+
+                submitBtn.innerHTML =
+                    '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+
+            }
+
         });
 
-        // Click bahire korle popup bondho
+
+        // =================================
+        // 15. CLOSE POPUP
+        // =================================
+
         overlay.addEventListener("click", function () {
-            overlay.classList.remove("show");
-            form.reset();
-            resetStars();
-            submitBtn.disabled = false;
+
+            if (!isSubmitting) return;
+
+            resetForm();
+
         });
+
+
+        // Prevent inner popup click
+
+        document.querySelector(".success-box").addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+            }
+        );
+
+
+        console.log("Maity Music Feedback System Ready!");
+
     </script>
 
 </body>
