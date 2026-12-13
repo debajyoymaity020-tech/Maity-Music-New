@@ -56,7 +56,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 @keyframes msgPop{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes msgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes msgGlow{0%,100%{text-shadow:0 0 6px rgba(0,255,136,.4)}50%{text-shadow:0 0 16px rgba(0,255,136,.95)}}
-.login-msg.error{color:#ff6b6b;animation:msgPop .35s ease-out,msgShake .5s .1s}
+.login-msg.error{color:#ff6b6b;animation:msgPop .35s ease-out,msgShake .5s .1s;min-width: 90%;}
 .login-msg.success{font-weight:700;animation:msgPop .4s ease-out,msgGlow 1.2s ease-in-out infinite}
 .su-msg.shake{animation:msgPop .35s ease-out,msgShake .5s .1s}
 .su-msg.glow{font-weight:700;animation:msgPop .4s ease-out,msgGlow 1.2s ease-in-out infinite}
