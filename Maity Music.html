@@ -15,6 +15,17 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
+    <!-- LOGIN GUARD: login na thakle index.html e pathiye dibe -->
+    <script>
+        (function () {
+            var user = null;
+            try { user = localStorage.getItem('maityCurrentUser'); } catch (e) {}
+            if (!user) {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
+
     <!-- THEME: page load hotei saved theme apply hobe (flash hobe na). Default = DARK -->
     <script>
         (function () {
@@ -42,7 +53,7 @@
 		<h3>YOUR PLAYLIST</h3>
 		<a href="#love">❤️ My Favourite</a>
 		<a href="#"  class=""><i class="fa-solid fa-user-tie"></i> All Artists</a>
-		<a href="feedback1.html"><span class="b"><i class="fa-regular fa-envelope"></i> </span> Send Feedback </a>
+		<a href="feedback1.html" target="_blank"><span class="b"><i class="fa-regular fa-envelope"></i> </span> Send Feedback </a>
 	</div>
 </aside>
 
@@ -574,6 +585,29 @@
 
     <div class="toast" id="toast"></div>
 </footer>
+
+<!-- NAME + LOGOUT: login kora naam dekhabe, Logout e login mark muche index.html e jabe -->
+<script>
+    (function () {
+        var name = '';
+        try { name = localStorage.getItem('maityCurrentUser') || ''; } catch (e) {}
+
+        var big = document.getElementById('name');
+        if (big && name) big.textContent = name + ' \uD83D\uDC4B';
+
+        var pm = document.querySelector('.pm-name');
+        if (pm && name) pm.textContent = name;
+
+        var out = document.querySelector('.pm-logout');
+        if (out) {
+            out.addEventListener('click', function (e) {
+                e.preventDefault();
+                try { localStorage.removeItem('maityCurrentUser'); } catch (err) {}
+                window.location.replace('index.html');
+            });
+        }
+    })();
+</script>
 </body>
 <script>
   AOS.init();
