@@ -1,3 +1,4 @@
+*{user-select: none  !important; -webkit-user-drag: none !important; }
 :root{--a1:#8b3dff;--a2:#4a86f0;--grad:linear-gradient(90deg,#8b3dff,#4a86f0);--grad-diag:linear-gradient(120deg,#8b3dff,#4a86f0);--bg:#e6e9f2;--sh-light:#ffffff;--sh-dark:#c5c9d9;--text:#1c1f3a;--muted:#8a8ca5;--track:#c5c9d9;--hover:rgba(139,61,255,.08);--drop-bg:rgba(230,233,242,.92);--glow:rgba(139,61,255,.35);--raise:7px 7px 16px var(--sh-dark),-7px -7px 16px var(--sh-light);--raise-sm:4px 4px 10px var(--sh-dark),-4px -4px 10px var(--sh-light);--inset:inset 4px 4px 9px var(--sh-dark),inset -4px -4px 9px var(--sh-light);}
 html.dark{--bg:#1e2140;--sh-light:#282c55;--sh-dark:#13152b;--text:#e9ebfa;--muted:#9a9dc3;--track:#2f3363;--hover:rgba(139,61,255,.14);--drop-bg:rgba(30,33,64,.92);--glow:rgba(139,61,255,.45);}
 body{color:var(--text);font-family:Arial,sans-serif;background-color:var(--bg);scrollbar-width:unset;overflow-x:hidden;overflow-y:auto;margin:0;padding:0;scroll-behavior:unset;}
