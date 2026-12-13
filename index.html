@@ -143,7 +143,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 <div class="input"><span>👤</span>
 <input class="inp" type="text" placeholder="Full Name" id="su-name" autocomplete="name" aria-label="Full name" required></div>
 <div class="input"><span>✉</span>
-<input class="inp" type="text" placeholder="Gmail or Phone Number" id="su-email" autocomplete="username" aria-label="Gmail or phone number" required>
+<input class="inp" type="text" placeholder="Enter your Gmail" id="su-email" autocomplete="username" aria-label="Gmail" required>
 <button type="button" class="otp-btn" id="send-otp">Send OTP</button></div>
 <div class="input"><span>🔑</span>
 <input class="inp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" id="su-otp" autocomplete="one-time-code" aria-label="6-digit OTP"></div>
@@ -174,7 +174,7 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 </div>
 <form action="" id="login-form">
 <div class="input" data-aos="fade-left" data-aos-duration="2300"><span>✉</span>
-<input class="inp" type="text" placeholder="Gmail or Phone Number" id="email" autocomplete="username" aria-label="Gmail or phone number"></div>
+<input class="inp" type="text" placeholder="Enter your Gmail" id="email" autocomplete="username" aria-label="Gmail"></div>
 <div class="input" data-aos="fade-right" data-aos-duration="2300"><span>🔒</span>
 <input class="inp" type="password" placeholder="Enter Password" id="password" autocomplete="current-password" aria-label="Password">
 <button type="button" class="eye-btn" data-target="password" aria-label="Show or hide password"><i class="fa-solid fa-eye"></i></button></div>
@@ -213,36 +213,153 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 <p>Maity Music is a free music website where you can listen to songs online. It has a Spotify-style player with dark and light mode, made by Debajyoti Maity Founder of Maity Webcom</p>
 <h1>Powered by- Maity Webcom</h1>
 </section>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDbjH67wbRKY0dDgqfYS5UtoovNHESI7-k",
+  authDomain: "maity-music-login-validation.firebaseapp.com",
+  projectId: "maity-music-login-validation",
+  storageBucket: "maity-music-login-validation.firebasestorage.app",
+  messagingSenderId: "940037165740",
+  appId: "1:940037165740:web:0746789cc5a7429813c509"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 const loader=document.getElementById('loader'),ldText=document.getElementById('ld-text');
 function showLoader(t){ldText.textContent=t||'Loading';loader.classList.add('show');loader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function hideLoader(){loader.classList.remove('show');loader.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 window.addEventListener('pageshow',function(e){if(e.persisted)hideLoader()});
 document.querySelector('.fp').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();const to=this.href;showLoader('Opening password recovery');setTimeout(function(){window.location.href=to},1100)});
+
 const flip=document.getElementById('flip'),signupForm=document.getElementById('signup-form'),msg=document.getElementById('su-msg'),loginMsg=document.getElementById('login-msg');
 function showLoginMsg(t,y){loginMsg.className='login-msg';void loginMsg.offsetWidth;loginMsg.textContent=t;loginMsg.className='login-msg '+y}
 function showSignupMsg(t,y){msg.className='su-msg';void msg.offsetWidth;msg.textContent=t;msg.className='su-msg '+(y==='error'?'su-error shake':'glow')}
-function getUsers(){try{return JSON.parse(localStorage.getItem('maityUsers'))||{}}catch(err){return{}}}
 function resetEyes(){document.querySelectorAll('.eye-btn').forEach(function(b){document.getElementById(b.dataset.target).type='password';b.querySelector('i').className='fa-solid fa-eye'})}
 document.querySelectorAll('.eye-btn').forEach(function(b){b.addEventListener('click',function(){const i=document.getElementById(b.dataset.target),c=b.querySelector('i');if(i.type==='password'){i.type='text';c.className='fa-solid fa-eye-slash'}else{i.type='password';c.className='fa-solid fa-eye'}})});
-function isGmail(v){return /^[a-z0-9._%+-]+@gmail\.com$/i.test(v)}
-function parseId(raw){const v=(raw||'').trim();if(isGmail(v))return{type:'email',key:v.toLowerCase()};const c=v.replace(/[\s\-()]/g,''),m=c.match(/^(?:\+?91|0)?([6-9]\d{9})$/);if(m)return{type:'phone',key:m[1]};return null}
-const EMAILJS_PUBLIC_KEY='YOUR_PUBLIC_KEY',EMAILJS_SERVICE_ID='YOUR_SERVICE_ID',EMAILJS_TEMPLATE_ID='YOUR_TEMPLATE_ID',DEMO_MODE=EMAILJS_PUBLIC_KEY==='YOUR_PUBLIC_KEY',SMS_ENABLED=false;
-function sendSmsOtp(phone,code){return Promise.reject(new Error('SMS service not connected'))}
+
+// ---------- Email only ----------
+function parseEmail(raw){const v=(raw||'').trim().toLowerCase();return /^[a-z0-9._%+-]+@gmail\.com$/.test(v)?v:null}
+
+// ---------- SHA-256 hash ----------
+async function hashPassword(p){const d=new TextEncoder().encode(p);const b=await crypto.subtle.digest('SHA-256',d);return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+
+// ---------- EmailJS settings ----------
+const EMAILJS_PUBLIC_KEY='UtIGTCuB9MVZ6pPbk',EMAILJS_SERVICE_ID='service_2tpy7wg',EMAILJS_TEMPLATE_ID='template_hdvxggu';
+window.addEventListener('load',function(){if(typeof emailjs!=='undefined'){emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}});
+
+// ---------- Login lock settings ----------
+const MAX_LOGIN_TRIES=10,LOCK_MS=3*60*60*1000;
 const OTP_VALID_MS=5*60*1000,RESEND_SECONDS=30,MAX_TRIES=5;
-window.addEventListener('load',function(){if(!DEMO_MODE&&typeof emailjs!=='undefined'){emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}});
+
 const sendOtpBtn=document.getElementById('send-otp'),suIdInput=document.getElementById('su-email'),suOtpInput=document.getElementById('su-otp');
-let otpState={code:null,id:null,expires:0,tries:0},resendTimer=null;
+let currentEmail=null,otpVerified=false,resendTimer=null;
 function makeOtp(){const a=new Uint32Array(1);crypto.getRandomValues(a);return String(a[0]%1000000).padStart(6,'0')}
 function startResendCountdown(){let left=RESEND_SECONDS;sendOtpBtn.disabled=true;sendOtpBtn.textContent='Resend in '+left+'s';clearInterval(resendTimer);resendTimer=setInterval(function(){left--;if(left<=0){clearInterval(resendTimer);sendOtpBtn.disabled=false;sendOtpBtn.textContent='Resend OTP'}else{sendOtpBtn.textContent='Resend in '+left+'s'}},1000)}
-function resetOtpUI(){clearInterval(resendTimer);sendOtpBtn.disabled=false;sendOtpBtn.textContent='Send OTP';otpState={code:null,id:null,expires:0,tries:0};suOtpInput.value=''}
+function resetOtpUI(){clearInterval(resendTimer);sendOtpBtn.disabled=false;sendOtpBtn.textContent='Send OTP';currentEmail=null;otpVerified=false;suOtpInput.value=''}
 suOtpInput.addEventListener('input',function(){suOtpInput.value=suOtpInput.value.replace(/\D/g,'')});
-suIdInput.addEventListener('input',function(){if(!otpState.id)return;const p=parseId(suIdInput.value);if(!p||p.key!==otpState.id)resetOtpUI()});
-sendOtpBtn.addEventListener('click',function(){const idInfo=parseId(suIdInput.value),fullName=document.getElementById('su-name').value.trim();if(!idInfo){showSignupMsg('Please enter a valid Gmail or 10-digit phone number 📱','error');return}const users=getUsers();if(users[idInfo.key]&&typeof users[idInfo.key]==='object'){showSignupMsg("You're already with us 💚 Please log in.",'error');return}const code=makeOtp(),where=idInfo.type==='email'?idInfo.key:'+91 '+idInfo.key;sendOtpBtn.disabled=true;sendOtpBtn.textContent='Sending...';function onSent(){otpState={code:code,id:idInfo.key,expires:Date.now()+OTP_VALID_MS,tries:0};startResendCountdown()}function onFail(){sendOtpBtn.disabled=false;sendOtpBtn.textContent='Send OTP';showSignupMsg("Couldn't send OTP 😢 Please try again.",'error')}const demo=idInfo.type==='email'?DEMO_MODE:!SMS_ENABLED;if(demo){onSent();showSignupMsg('DEMO mode: your OTP is '+code+' 🔑','success');return}let job;if(idInfo.type==='email'){if(typeof emailjs==='undefined'){onFail();return}job=emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_email:idInfo.key,to_name:fullName||'Music Lover',otp:code})}else{job=sendSmsOtp(idInfo.key,code)}job.then(function(){onSent();showSignupMsg('OTP sent to '+where+(idInfo.type==='email'?' 📩 Check inbox or spam.':' 📩'),'success')},onFail)});
-signupForm.addEventListener('submit',function(e){e.preventDefault();const fullName=document.getElementById('su-name').value.trim(),idInfo=parseId(suIdInput.value),enteredOtp=suOtpInput.value.trim(),p1=document.getElementById('su-password').value,p2=document.getElementById('su-password2').value;if(!idInfo){showSignupMsg('Please enter a valid Gmail or 10-digit phone number 📱','error');return}if(!otpState.code||otpState.id!==idInfo.key){showSignupMsg('Please tap Send OTP first 📩','error');return}if(Date.now()>otpState.expires){otpState.code=null;showSignupMsg('OTP expired ⏰ Please send a new one.','error');return}if(enteredOtp!==otpState.code){otpState.tries++;if(otpState.tries>=MAX_TRIES){otpState.code=null;showSignupMsg('Too many wrong tries 🚫 Please send a new OTP.','error')}else{showSignupMsg('Wrong OTP 🔑 Please try again.','error')}return}if(p1!==p2){showSignupMsg("Oops! Passwords don't match 🔒 Try again.",'error');return}const users=getUsers();if(users[idInfo.key]&&typeof users[idInfo.key]==='object'){showSignupMsg("You're already with us 💚 Please log in.",'error');return}users[idInfo.key]={name:fullName,password:p1};localStorage.setItem('maityUsers',JSON.stringify(users));showSignupMsg('Welcome to Maity Music! 🎶 Taking you to login...','success');setTimeout(function(){showLoader('Setting up your account')},500);setTimeout(function(){hideLoader();flip.checked=false;signupForm.reset();resetEyes();resetOtpUI();msg.textContent='';msg.className='su-msg'},1900)});
+suIdInput.addEventListener('input',function(){if(!currentEmail)return;const e=parseEmail(suIdInput.value);if(!e||e!==currentEmail)resetOtpUI()});
+
+// ---------- SIGN UP: Send OTP ----------
+sendOtpBtn.addEventListener('click',async function(){
+  const email=parseEmail(suIdInput.value),fullName=document.getElementById('su-name').value.trim();
+  if(!email){showSignupMsg('Please enter a valid Gmail 📧','error');return}
+  sendOtpBtn.disabled=true;sendOtpBtn.textContent='Sending...';
+  try{
+    const exists=await getDoc(doc(db,'users',email));
+    if(exists.exists()){sendOtpBtn.disabled=false;sendOtpBtn.textContent='Send OTP';showSignupMsg("You're already with us 💚 Please log in.",'error');return}
+    const code=makeOtp();
+    await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_email:email,to_name:fullName||'Music Lover',otp:code});
+    await setDoc(doc(db,'otps',email),{code:code,purpose:'signup',expires:Date.now()+OTP_VALID_MS,tries:0});
+    currentEmail=email;otpVerified=false;startResendCountdown();
+    showSignupMsg('OTP sent to '+email+' 📩 Check inbox or spam.','success');
+  }catch(err){
+    sendOtpBtn.disabled=false;sendOtpBtn.textContent='Send OTP';
+    showSignupMsg("Couldn't send OTP 😢 Please try again.",'error');
+  }
+});
+
+// ---------- SIGN UP: Verify OTP, save account ----------
+signupForm.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const fullName=document.getElementById('su-name').value.trim(),email=parseEmail(suIdInput.value),enteredOtp=suOtpInput.value.trim(),p1=document.getElementById('su-password').value,p2=document.getElementById('su-password2').value;
+  if(!email){showSignupMsg('Please enter a valid Gmail 📧','error');return}
+  if(!currentEmail||currentEmail!==email){showSignupMsg('Please tap Send OTP first 📩','error');return}
+  try{
+    const otpRef=doc(db,'otps',email),snap=await getDoc(otpRef);
+    if(!snap.exists()){showSignupMsg('Please tap Send OTP first 📩','error');return}
+    const d=snap.data();
+    if(Date.now()>d.expires){await deleteDoc(otpRef);showSignupMsg('OTP expired ⏰ Please send a new one.','error');return}
+    if(enteredOtp!==d.code){
+      const tries=(d.tries||0)+1;
+      if(tries>=MAX_TRIES){await deleteDoc(otpRef);showSignupMsg('Too many wrong tries 🚫 Please send a new OTP.','error')}
+      else{await updateDoc(otpRef,{tries:tries});showSignupMsg('Wrong OTP 🔑 Please try again.','error')}
+      return;
+    }
+    if(!p1){showSignupMsg('Please create a password 🔒','error');return}
+    if(p1!==p2){showSignupMsg("Oops! Passwords don't match 🔒 Try again.",'error');return}
+    const again=await getDoc(doc(db,'users',email));
+    if(again.exists()){showSignupMsg("You're already with us 💚 Please log in.",'error');return}
+    const hash=await hashPassword(p1);
+    await setDoc(doc(db,'users',email),{name:fullName,email:email,password:hash,createdAt:Date.now()});
+    await deleteDoc(otpRef);
+    showSignupMsg('Welcome to Maity Music! 🎶 Taking you to login...','success');
+    setTimeout(function(){showLoader('Setting up your account')},500);
+    setTimeout(function(){hideLoader();flip.checked=false;signupForm.reset();resetEyes();resetOtpUI();msg.textContent='';msg.className='su-msg'},1900);
+  }catch(err){
+    showSignupMsg('Something went wrong 😢 Please try again.','error');
+  }
+});
+
 flip.addEventListener('change',function(){if(!flip.checked){msg.textContent='';msg.className='su-msg'}loginMsg.textContent=''});
+
+// ---------- LOGIN ----------
 const loginBtn=document.getElementById('login-btn');
-loginBtn.addEventListener('click',function(e){e.preventDefault();loginMsg.textContent='';const rawId=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!rawId||!password){showLoginMsg('Please enter Gmail/phone & password 😊','error');return}const idInfo=parseId(rawId);if(!idInfo){showLoginMsg('Please enter a valid Gmail or phone number 📱','error');return}const users=getUsers(),user=users[idInfo.key];if(!user){showLoginMsg('Oops! Not registered yet 🎧 Sign Up first!','error');return}if(typeof user==='string'){showLoginMsg('Welcome back 💚 Please Sign Up once again.','error');return}if(user.password!==password){showLoginMsg('Oops! Wrong password 🔒 Try again.','error');return}let name=(user.name||'').trim().split(' ')[0];if(!name)name=idInfo.type==='email'?idInfo.key.split('@')[0]:'Friend';localStorage.setItem('maityCurrentUser',name);showLoginMsg('Welcome back, '+name+'! 🎶','success');setTimeout(function(){showLoader('Logging you in')},500);setTimeout(function(){window.location.href='Maity Music.html'},1900)});
+let loggingIn=false;
+function lockText(ms){const m=Math.ceil(ms/60000);if(m>=60){const h=Math.floor(m/60),r=m%60;return h+' hr'+(r?' '+r+' min':'')}return m+' min'}
+loginBtn.addEventListener('click',async function(e){
+  e.preventDefault();
+  if(loggingIn)return;
+  loginMsg.textContent='';
+  const rawId=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+  if(!rawId||!password){showLoginMsg('Please enter Gmail & password 😊','error');return}
+  const email=parseEmail(rawId);
+  if(!email){showLoginMsg('Please enter a valid Gmail 📧','error');return}
+  loggingIn=true;
+  try{
+    const attRef=doc(db,'loginAttempts',email),attSnap=await getDoc(attRef);
+    let att=attSnap.exists()?attSnap.data():{count:0,lockedUntil:0};
+    if(att.lockedUntil&&Date.now()<att.lockedUntil){
+      showLoginMsg('Too many tries 🚫 Try again after '+lockText(att.lockedUntil-Date.now()),'error');loggingIn=false;return;
+    }
+    if(att.lockedUntil&&Date.now()>=att.lockedUntil){att={count:0,lockedUntil:0};await setDoc(attRef,att)}
+    const userSnap=await getDoc(doc(db,'users',email));
+    if(!userSnap.exists()){showLoginMsg('Oops! Not registered yet 🎧 Sign Up first!','error');loggingIn=false;return}
+    const user=userSnap.data(),hash=await hashPassword(password);
+    if(user.password!==hash){
+      const count=(att.count||0)+1;
+      if(count>=MAX_LOGIN_TRIES){
+        await setDoc(attRef,{count:count,lockedUntil:Date.now()+LOCK_MS});
+        showLoginMsg('Too many wrong tries 🚫 Locked for 3 hours.','error');
+      }else{
+        await setDoc(attRef,{count:count,lockedUntil:0});
+        showLoginMsg('Oops! Wrong password 🔒 '+(MAX_LOGIN_TRIES-count)+' tries left.','error');
+      }
+      loggingIn=false;return;
+    }
+    await setDoc(attRef,{count:0,lockedUntil:0});
+    let name=(user.name||'').trim().split(' ')[0];
+    if(!name)name=email.split('@')[0];
+    localStorage.setItem('maityCurrentUser',name);
+    showLoginMsg('Welcome back, '+name+'! 🎶','success');
+    setTimeout(function(){showLoader('Logging you in')},500);
+    setTimeout(function(){window.location.href='Maity Music.html'},1900);
+  }catch(err){
+    showLoginMsg('Something went wrong 😢 Please try again.','error');loggingIn=false;
+  }
+});
 ['email','password'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click()});document.getElementById(id).addEventListener('input',function(){loginMsg.textContent=''})});
 </script>
 <script>

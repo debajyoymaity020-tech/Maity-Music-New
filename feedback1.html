@@ -518,13 +518,11 @@
             5: "Excellent"
         };
 
-
         let rating = 0;
 
         let isSubmitting = false;
 
         let successTimer = null;
-
 
         // =================================
         // 4. PAINT STARS
@@ -542,7 +540,6 @@
             });
 
         }
-
 
         // =================================
         // 5. STAR CLICK EVENT
@@ -574,7 +571,6 @@
 
         });
 
-
         // =================================
         // 6. RESET STARS
         // =================================
@@ -592,7 +588,6 @@
             ratingError.classList.remove("show");
 
         }
-
 
         // =================================
         // 7. RESET FORM
@@ -617,7 +612,6 @@
 
         }
 
-
         // =================================
         // 8. SHOW SUCCESS
         // =================================
@@ -635,7 +629,6 @@
             }, 3000);
 
         }
-
 
         // =================================
         // 9. SUBMIT FEEDBACK
@@ -658,7 +651,6 @@
 
             }
 
-
             // Collect Form Data
 
             const data = {
@@ -679,7 +671,6 @@
 
             };
 
-
             // Extra Validation
 
             if (
@@ -694,7 +685,6 @@
                 return;
 
             }
-
 
             // Lock Submit Button
 
@@ -728,7 +718,6 @@
 
             };
 
-
             // =================================
             // 10. SEND EMAIL USING EMAILJS
             // =================================
@@ -748,7 +737,6 @@
                 );
 
             }
-
             catch (error) {
 
                 console.error("EmailJS Error:", error);

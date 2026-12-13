@@ -1,3 +1,17 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDbjH67wbRKY0dDgqfYS5UtoovNHESI7-k",
+    authDomain: "maity-music-login-validation.firebaseapp.com",
+    projectId: "maity-music-login-validation",
+    storageBucket: "maity-music-login-validation.firebasestorage.app",
+    messagingSenderId: "940037165740",
+    appId: "1:940037165740:web:0746789cc5a7429813c509"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 const message = document.getElementById('message');
 const form = document.getElementById('fp-form');
 const idInput = document.getElementById('fp-id');
@@ -8,18 +22,15 @@ const sendBtn = document.getElementById('opt-btn');
 const verifyBtn = document.getElementById('av');
 const resetBtn = document.getElementById('rp');
 
-// Enter chaple form reload hobe na
 form.addEventListener('submit', function (e) { e.preventDefault(); });
 
-// ---------- sweet message (index page er moto) ----------
-// type: 'error' = lal + shake, 'success' = sobuj + glow
 let msgTimer = null;
 let leaveTimer = null;
 function showMsg(text, type, ms) {
     clearTimeout(msgTimer);
     clearTimeout(leaveTimer);
     message.className = '';
-    void message.offsetWidth;               // animation restart korar trick
+    void message.offsetWidth;
     message.textContent = text;
     message.className = type === 'error' ? 'error' : 'success';
     msgTimer = setTimeout(function () {
@@ -31,47 +42,36 @@ function showMsg(text, type, ms) {
     }, ms || 2500);
 }
 
-// ---------- register kora users (login page er sathe ek-i jinish) ----------
-function getUsers() {
-    try { return JSON.parse(localStorage.getItem('maityUsers')) || {}; }
-    catch (err) { return {}; }
+// ---------- Email only ----------
+function parseEmail(raw) {
+    const v = (raw || '').trim().toLowerCase();
+    return /^[a-z0-9._%+-]+@gmail\.com$/.test(v) ? v : null;
 }
 
-// ---------- Gmail ba Phone ----------
-function isGmail(v) { return /^[a-z0-9._%+-]+@gmail\.com$/i.test(v); }
-function parseId(raw) {
-    const v = (raw || '').trim();
-    if (isGmail(v)) return { type: 'email', key: v.toLowerCase() };
-    const compact = v.replace(/[\s\-()]/g, '');
-    const m = compact.match(/^(?:\+?91|0)?([6-9]\d{9})$/);
-    if (m) return { type: 'phone', key: m[1] };
-    return null;
+// ---------- SHA-256 hash ----------
+async function hashPassword(p) {
+    const data = new TextEncoder().encode(p);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 }
 
-// ---------- OTP SETTINGS ----------
-// Login page e je 3ta value bosiyecho, ekhaneo EKDOM SEI 3ta-i bosao.
-// Na bosale DEMO mode: OTP screen e-i dekhabe (email jabe na).
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-const DEMO_MODE = EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY';
+// ---------- EmailJS settings ----------
+const EMAILJS_PUBLIC_KEY  = 'UtIGTCuB9MVZ6pPbk';
+const EMAILJS_SERVICE_ID  = 'service_2tpy7wg';
+const EMAILJS_TEMPLATE_ID = 'template_hdvxggu';
 
-// Phone e asol SMS pathate SMS service lagbe. Connect korle SMS_ENABLED = true koro.
-const SMS_ENABLED = false;
-function sendSmsOtp(phone, code) {
-    // tomar SMS service / server er code ekhane boshbe
-    return Promise.reject(new Error('SMS service not connected'));
-}
+window.addEventListener('load', function () {
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+});
 
-const OTP_VALID_MS = 5 * 60 * 1000;   // OTP 5 minute valid
-const RESEND_SECONDS = 30;            // abar pathate 30 second opekkha
-const MAX_TRIES = 5;                  // 5 bar bhul dile notun OTP lagbe
+const OTP_VALID_MS = 5 * 60 * 1000;
+const RESEND_SECONDS = 30;
+const MAX_TRIES = 5;
 
-if (!DEMO_MODE && typeof emailjs !== 'undefined') {
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-}
-
-let otpState = { code: null, id: null, expires: 0, tries: 0, verified: false };
+let currentEmail = null;
+let verified = false;
 let resendTimer = null;
 
 function makeOtp() {
@@ -101,110 +101,107 @@ function resetOtpState() {
     clearInterval(resendTimer);
     sendBtn.disabled = false;
     sendBtn.textContent = 'Send OTP';
-    otpState = { code: null, id: null, expires: 0, tries: 0, verified: false };
+    currentEmail = null;
+    verified = false;
     otpInput.value = '';
 }
 
-// OTP box e shudhu number
 otpInput.addEventListener('input', function () {
     otpInput.value = otpInput.value.replace(/\D/g, '');
 });
 
-// Gmail / phone bodlale purono OTP bathil
 idInput.addEventListener('input', function () {
-    if (!otpState.id) return;
-    const p = parseId(idInput.value);
-    if (!p || p.key !== otpState.id) resetOtpState();
+    if (!currentEmail) return;
+    const e = parseEmail(idInput.value);
+    if (!e || e !== currentEmail) resetOtpState();
 });
 
 // ---------- 1) SEND OTP ----------
-sendBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    const idInfo = parseId(idInput.value);
-    if (!idInfo) {
-        showMsg('Please enter a valid Gmail or 10-digit phone number 📱', 'error', 3000);
+sendBtn.addEventListener('click', async function (ev) {
+    ev.preventDefault();
+    const email = parseEmail(idInput.value);
+    if (!email) {
+        showMsg('Please enter a valid Gmail 📧', 'error', 3000);
         return;
     }
-
-    // shudhu register kora account er password reset hobe
-    const user = getUsers()[idInfo.key];
-    if (!user) {
-        showMsg('Not registered yet 🎧 Please Sign Up first.', 'error', 3000);
-        return;
-    }
-    const userName = (typeof user === 'string' ? user : (user.name || '')).trim().split(' ')[0];
-
-    const code = makeOtp();
-    const where = idInfo.type === 'email' ? idInfo.key : '+91 ' + idInfo.key;
     sendBtn.disabled = true;
     sendBtn.textContent = 'Sending...';
-
-    function onSent() {
-        otpState = { code: code, id: idInfo.key, expires: Date.now() + OTP_VALID_MS, tries: 0, verified: false };
+    try {
+        const userSnap = await getDoc(doc(db, 'users', email));
+        if (!userSnap.exists()) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Send OTP';
+            showMsg('Not registered yet 🎧 Please Sign Up first.', 'error', 3000);
+            return;
+        }
+        const userName = ((userSnap.data().name || '').trim().split(' ')[0]) || 'Music Lover';
+        const code = makeOtp();
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: email,
+            to_name: userName,
+            otp: code
+        });
+        await setDoc(doc(db, 'otps', email), {
+            code: code,
+            purpose: 'reset',
+            expires: Date.now() + OTP_VALID_MS,
+            tries: 0
+        });
+        currentEmail = email;
+        verified = false;
         startResendCountdown();
-    }
-    function onFail() {
+        showMsg('OTP sent to ' + email + ' ✅', 'success', 3500);
+    } catch (err) {
         sendBtn.disabled = false;
         sendBtn.textContent = 'Send OTP';
         showMsg("Couldn't send OTP 😢 Please try again.", 'error', 3000);
     }
-
-    const demo = idInfo.type === 'email' ? DEMO_MODE : !SMS_ENABLED;
-    if (demo) {
-        onSent();
-        showMsg('DEMO mode: your OTP is ' + code + ' 🔑', 'success', 8000);
-        return;
-    }
-
-    let job;
-    if (idInfo.type === 'email') {
-        if (typeof emailjs === 'undefined') { onFail(); return; }
-        job = emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-            to_email: idInfo.key,
-            to_name: userName || 'Music Lover',
-            otp: code
-        });
-    } else {
-        job = sendSmsOtp(idInfo.key, code);
-    }
-    job.then(function () {
-        onSent();
-        showMsg('OTP sent to ' + where + ' ✅', 'success', 3500);
-    }, onFail);
 });
 
 // ---------- 2) VERIFY OTP ----------
-verifyBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    const idInfo = parseId(idInput.value);
-    if (!idInfo || !otpState.code || otpState.id !== idInfo.key) {
+verifyBtn.addEventListener('click', async function (ev) {
+    ev.preventDefault();
+    const email = parseEmail(idInput.value);
+    if (!email || currentEmail !== email) {
         showMsg('Please tap Send OTP first 📩', 'error', 3000);
         return;
     }
-    if (Date.now() > otpState.expires) {
-        otpState.code = null;
-        showMsg('OTP expired ⏰ Please send a new one.', 'error', 3000);
-        return;
-    }
-    if (otpInput.value.trim() !== otpState.code) {
-        otpState.tries++;
-        if (otpState.tries >= MAX_TRIES) {
-            otpState.code = null;
-            showMsg('Too many wrong tries 🚫 Please send a new OTP.', 'error', 3000);
-        } else {
-            showMsg('Wrong OTP 🔑 Please try again.', 'error', 2500);
+    try {
+        const ref = doc(db, 'otps', email);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+            showMsg('Please tap Send OTP first 📩', 'error', 3000);
+            return;
         }
-        return;
+        const d = snap.data();
+        if (Date.now() > d.expires) {
+            await deleteDoc(ref);
+            showMsg('OTP expired ⏰ Please send a new one.', 'error', 3000);
+            return;
+        }
+        if (otpInput.value.trim() !== d.code) {
+            const tries = (d.tries || 0) + 1;
+            if (tries >= MAX_TRIES) {
+                await deleteDoc(ref);
+                showMsg('Too many wrong tries 🚫 Please send a new OTP.', 'error', 3000);
+            } else {
+                await updateDoc(ref, { tries: tries });
+                showMsg('Wrong OTP 🔑 Please try again.', 'error', 2500);
+            }
+            return;
+        }
+        verified = true;
+        showMsg('Account verified successfully ✅', 'success', 2500);
+    } catch (err) {
+        showMsg('Something went wrong 😢 Please try again.', 'error', 3000);
     }
-    otpState.verified = true;
-    showMsg('Account verified successfully ✅', 'success', 2500);
 });
 
 // ---------- 3) RESET PASSWORD ----------
-resetBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    const idInfo = parseId(idInput.value);
-    if (!idInfo || !otpState.verified || otpState.id !== idInfo.key) {
+resetBtn.addEventListener('click', async function (ev) {
+    ev.preventDefault();
+    const email = parseEmail(idInput.value);
+    if (!email || !verified || currentEmail !== email) {
         showMsg('Please verify your OTP first 🔑', 'error', 3000);
         return;
     }
@@ -218,17 +215,17 @@ resetBtn.addEventListener('click', function (e) {
         showMsg("Oops! Passwords don't match 🔒 Try again.", 'error', 3000);
         return;
     }
-
-    // register kora account er password bodle felo
-    const users = getUsers();
-    const user = users[idInfo.key];
-    const name = typeof user === 'string' ? user : ((user && user.name) || '');
-    users[idInfo.key] = { name: name, password: p1 };
-    localStorage.setItem('maityUsers', JSON.stringify(users));
-    resetOtpState();
-
-    showMsg('Password reset successful ✅ Taking you to login...', 'success', 1400);
-    setTimeout(function () {
-        window.location.href = 'index.html';
-    }, 1400);
+    try {
+        const hash = await hashPassword(p1);
+        await updateDoc(doc(db, 'users', email), { password: hash });
+        await deleteDoc(doc(db, 'otps', email));
+        await setDoc(doc(db, 'loginAttempts', email), { count: 0, lockedUntil: 0 });
+        resetOtpState();
+        showMsg('Password reset successful ✅ Taking you to login...', 'success', 1400);
+        setTimeout(function () {
+            window.location.href = 'index.html';
+        }, 1400);
+    } catch (err) {
+        showMsg('Something went wrong 😢 Please try again.', 'error', 3000);
+    }
 });
