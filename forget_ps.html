@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reset Password | Maity Music</title>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
 <meta name="description" content="Reset your Maity Music account password with a quick OTP verification.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#e6e9f2">
@@ -18,40 +21,45 @@
 <div class="show">
 <p id="message" role="status" aria-live="polite"></p>
 </div>
-<div class="box">
-<div class="m-box">
+<div class="box" data-aos="fade-up" data-aos-duration="1000">
+<div class="m-box" data-aos="fade-up" data-aos-duration="1500"> 
 <div class="m">Maity</div>
 <div class="s">♫</div>
 <div class="m">Music</div>
 </div>
 <form action="" id="fp-form">
 <div class="in-b">
-<div class="input">
-<input type="text" id="fp-id" placeholder="Enter your Gmail" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Gmail">
+<div class="input" data-aos="fade-right" data-aos-duration="1000">
+<input  type="text" id="fp-id" placeholder="Enter your Gmail" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Gmail">
 </div>
-<button type="button" id="opt-btn">Send OTP</button>
+<button type="button" id="opt-btn" data-aos="fade-right" data-aos-duration="1300">Send OTP</button>
 </div>
 <div class="in-u">
-<div class="input">
+<div class="input" data-aos="fade-right" data-aos-duration="1300">
 <input type="text" id="fp-otp" inputmode="numeric" maxlength="6" placeholder="Enter OTP Please" autocomplete="one-time-code" aria-label="6-digit OTP">
 </div>
 <button type="button" id="av">Verify OTP</button>
 </div>
 <div class="in-u">
-<div class="input1">
+<div class="input1" data-aos="fade-left" data-aos-duration="1400">
 <input type="password" id="fp-new" placeholder="Enter New Password" autocomplete="new-password" aria-label="New password">
 </div>
 </div>
 <div class="in-u">
-<div class="input1">
+<div class="input1" data-aos="fade-left" data-aos-duration="1400">
 <input type="password" id="fp-confirm" placeholder="Confirm password" autocomplete="new-password" aria-label="Confirm new password">
 </div>
 </div>
-<div class="lb">
-<button type="button" id="rp"><b>Reset Password</b></button>
+<div class="lb" >
+<button type="button" id="rp" ><b>Reset Password</b></button>
 </div>
 </form>
 </div>
 </main>
+
+<script>
+  AOS.init();
+</script>
+
 </body>
 </html>
