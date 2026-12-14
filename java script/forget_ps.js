@@ -56,9 +56,9 @@ async function hashPassword(p) {
 }
 
 // ---------- EmailJS settings ----------
-const EMAILJS_PUBLIC_KEY  = 'UtIGTCuB9MVZ6pPbk';
-const EMAILJS_SERVICE_ID  = 'service_2tpy7wg';
-const EMAILJS_TEMPLATE_ID = 'template_hdvxggu';
+const EMAILJS_PUBLIC_KEY  = 'ep3f03AVAqvaLw2Tf';
+const EMAILJS_SERVICE_ID  = 'service_pdgtvqo';
+const EMAILJS_TEMPLATE_ID = 'template_evkdldg';
 
 window.addEventListener('load', function () {
     if (typeof emailjs !== 'undefined') {

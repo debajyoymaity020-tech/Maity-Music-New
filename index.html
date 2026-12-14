@@ -248,7 +248,7 @@ function parseEmail(raw){const v=(raw||'').trim().toLowerCase();return /^[a-z0-9
 async function hashPassword(p){const d=new TextEncoder().encode(p);const b=await crypto.subtle.digest('SHA-256',d);return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
 
 // ---------- EmailJS settings ----------
-const EMAILJS_PUBLIC_KEY='UtIGTCuB9MVZ6pPbk',EMAILJS_SERVICE_ID='service_2tpy7wg',EMAILJS_TEMPLATE_ID='template_hdvxggu';
+const EMAILJS_PUBLIC_KEY='ep3f03AVAqvaLw2Tf',EMAILJS_SERVICE_ID='service_pdgtvqo',EMAILJS_TEMPLATE_ID='template_evkdldg';
 window.addEventListener('load',function(){if(typeof emailjs!=='undefined'){emailjs.init({publicKey:EMAILJS_PUBLIC_KEY})}});
 
 // ---------- Login lock settings ----------
