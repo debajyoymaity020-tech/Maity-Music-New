@@ -95,6 +95,12 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 @media (prefers-reduced-motion:reduce){
 .ld-ring::before,.ld-eq i,.ld-dots i,.ld-bar span{animation-duration:2.4s}
 }
+/* Smooth AOS: shorter travel distance + GPU friendly */
+[data-aos]{will-change:transform,opacity}
+[data-aos^="fade"][data-aos^="fade"].aos-animate{transition-property:opacity,transform}
+@media (prefers-reduced-motion:reduce){
+[data-aos]{transition:none!important;transform:none!important;opacity:1!important}
+}
 </style>
 </head><body>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-hidden="true">
@@ -109,15 +115,13 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 </div>
 <main class="book">
 <input type="checkbox" id="flip" class="flip-toggle" aria-label="Switch between log in and sign up">
-<div class="box1" data-aos="fade-right"
-     data-aos-offset="300"
-     data-aos-easing="ease-in-sine">
-<div class="logo" data-aos="fade-up" data-aos-duration="2000"><b class="white">Maity</b> <sub class="s">♫</sub> <b>Music</b></div>
-<div class="wb" data-aos="fade-down" data-aos-duration="2000">WELCOME BACK</div>
-<div class="gd" data-aos="fade-left" data-aos-duration="2000"><span class="green" >Glad </span> <span class="green">To</span> <span class="green">See</span> <span class="green">You</span></div>
-<div class="aga" data-aos="fade-up" data-aos-duration="2000">again !</div>
-<div class="yf" data-aos="fade-down" data-aos-duration="2000">Your favorite music is just</div>
-<div class="yf1" data-aos="fade-up" data-aos-duration="2000">a login away.</div>
+<div class="box1" data-aos="fade-right" data-aos-duration="700">
+<div class="logo" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100"><b class="white">Maity</b> <sub class="s">♫</sub> <b>Music</b></div>
+<div class="wb" data-aos="fade-down" data-aos-duration="700" data-aos-delay="150">WELCOME BACK</div>
+<div class="gd" data-aos="fade-left" data-aos-duration="700" data-aos-delay="200"><span class="green" >Glad </span> <span class="green">To</span> <span class="green">See</span> <span class="green">You</span></div>
+<div class="aga" data-aos="fade-up" data-aos-duration="700" data-aos-delay="250">again !</div>
+<div class="yf" data-aos="fade-down" data-aos-duration="700" data-aos-delay="300">Your favorite music is just</div>
+<div class="yf1" data-aos="fade-up" data-aos-duration="700" data-aos-delay="350">a login away.</div>
 <div class="wave wave1"></div>
 <div class="wave wave2"></div>
 <div class="wave wave3"></div>
@@ -130,14 +134,11 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 <div class="music-star star2">☆ </div>
 <div class="music-star star3">☆ </div>
 <p id="message"></p></div>
-<div class="right" data-aos="fade-left"
-     data-aos-anchor="#example-anchor"
-     data-aos-offset="500"
-     data-aos-duration="500">
+<div class="right" data-aos="fade-left" data-aos-duration="700">
 <div class="under">
 <div class="top-bar back-bar"><label for="flip" class="tm back-link">← BACK TO LOGIN</label></div>
 <div class="lpb">
-<div class="logo" data-aos="fade-down" data-aos-duration="5000"><b class="wh">Maity</b> <sub class="s1">♫</sub> <b class="wh">Music</b></div>
+<div class="logo" data-aos="fade-down" data-aos-duration="700"><b class="wh">Maity</b> <sub class="s1">♫</sub> <b class="wh">Music</b></div>
 <div class="lis">Create your account to start listening</div>
 <form action="" id="signup-form">
 <div class="input"><span>👤</span>
@@ -166,26 +167,26 @@ body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed;ov
 <div class="box">
 <div class="top-bar"><span class="tm">LISTEN</span><span class="tm1">•</span><span class="tm">FEEL</span><span class="tm1">•</span><span class="tm">BE HAPPY</span></div>
 <div class="lpb">
-<div class="logo"  data-aos="fade-up" data-aos-duration="2000"><b class="wh">Maity</b> <sub class="s1">♫</sub> <b class="wh">Music</b></div>
-<div class="lis" data-aos="fade-down" data-aos-duration="2000">Login to continue your music journey</div>
+<div class="logo"  data-aos="fade-up" data-aos-duration="700" data-aos-delay="100"><b class="wh">Maity</b> <sub class="s1">♫</sub> <b class="wh">Music</b></div>
+<div class="lis" data-aos="fade-down" data-aos-duration="700" data-aos-delay="150">Login to continue your music journey</div>
 <div class="ima">
 <div class="pho">
 <img src="images/ll.webp" alt="Maity Music free online music player login" width="98" height="98" decoding="async" fetchpriority="high"></div>
 </div>
 <form action="" id="login-form">
-<div class="input" data-aos="fade-left" data-aos-duration="2300"><span>✉</span>
+<div class="input" data-aos="fade-left" data-aos-duration="700" data-aos-delay="250"><span>✉</span>
 <input class="inp" type="text" placeholder="Enter your Gmail" id="email" autocomplete="username" aria-label="Gmail"></div>
-<div class="input" data-aos="fade-right" data-aos-duration="2300"><span>🔒</span>
+<div class="input" data-aos="fade-right" data-aos-duration="700" data-aos-delay="320"><span>🔒</span>
 <input class="inp" type="password" placeholder="Enter Password" id="password" autocomplete="current-password" aria-label="Password">
 <button type="button" class="eye-btn" data-target="password" aria-label="Show or hide password"><i class="fa-solid fa-eye"></i></button></div>
 <div class="mar">
 <div class="login-msg" id="login-msg" role="status" aria-live="polite"></div>
 </div>
-<a class="login" href="#login" id="login-btn" role="button" data-aos="fade-up" data-aos-duration="2500">Log In</a>
+<a class="login" href="#login" id="login-btn" role="button" data-aos="fade-up" data-aos-duration="700" data-aos-delay="400">Log In</a>
 </form>
 <div class="dass"></div>
-<a class="fp" href="forget_ps.html" data-aos="fade-down" data-aos-duration="2500">Forget Password !</a>
-<div class="social" data-aos="fade-down" data-aos-duration="2600">
+<a class="fp" href="forget_ps.html" data-aos="fade-down" data-aos-duration="700" data-aos-delay="450">Forget Password !</a>
+<div class="social" data-aos="fade-down" data-aos-duration="700" data-aos-delay="500">
 <a href="https://accounts.google.com/" rel="noopener nofollow" aria-label="Continue with Google"><i class="fa-brands fa-google"></i></a>|
 <a href="https://account.apple.com" rel="noopener nofollow" aria-label="Continue with Apple"><i class="fa-brands fa-apple"></i></a>|
 <a href="https://www.facebook.com/" rel="noopener nofollow" aria-label="Continue with Facebook"><i class="fa-brands fa-facebook-f"></i></a></div>
@@ -355,7 +356,7 @@ loginBtn.addEventListener('click',async function(e){
     localStorage.setItem('maityCurrentUser',name);
     showLoginMsg('Welcome back, '+name+'! 🎶','success');
     setTimeout(function(){showLoader('Logging you in')},500);
-    setTimeout(function(){window.location.href='Maity Music.html'},1900);
+setTimeout(function(){window.location.replace('Maity Music.html')},1900);
   }catch(err){
     showLoginMsg('Something went wrong 😢 Please try again.','error');loggingIn=false;
   }
@@ -363,5 +364,15 @@ loginBtn.addEventListener('click',async function(e){
 ['email','password'].forEach(function(id){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')loginBtn.click()});document.getElementById(id).addEventListener('input',function(){loginMsg.textContent=''})});
 </script>
 <script>
-  AOS.init();
+  AOS.init({
+    duration: 700,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 0,
+    delay: 0,
+    disable: function () {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+  });
+  window.addEventListener('load', function () { AOS.refresh(); });
 </script></body></html>
