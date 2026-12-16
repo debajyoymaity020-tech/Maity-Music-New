@@ -623,4 +623,61 @@
 <script>
   AOS.init();
 </script>
+
+<script>
+
+(() => {
+    "use strict";
+
+    // Disable right-click context menu
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+    }, true);
+
+    // Block common developer and source shortcuts
+    document.addEventListener("keydown", function (e) {
+        const key = e.key.toLowerCase();
+        const ctrl = e.ctrlKey;
+        const meta = e.metaKey;
+        const shift = e.shiftKey;
+        const alt = e.altKey;
+
+        // F12
+        if (key === "f12") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Ctrl + Shift + I / J / C
+        // Command + Option + I / J (Mac)
+        if (
+            (ctrl && shift && ["i", "j", "c"].includes(key)) ||
+            (meta && alt && ["i", "j"].includes(key))
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // View Source
+        if ((ctrl || meta) && key === "u") {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+
+        // Save Page and Print
+        if ((ctrl || meta) && ["s", "p"].includes(key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    }, true);
+
+})();
+
+</script>
 </html>
